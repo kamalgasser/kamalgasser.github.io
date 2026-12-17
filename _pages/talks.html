@@ -1,16 +1,22 @@
 ---
-layout: archive
-title: "Talks and presentations"
+title: Talks & conferences
 permalink: /talks/
-author_profile: true
+intro: Presentations, posters and meetings in statistics, climate science and biostatistics.
 ---
-
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
+{% include page-heading.html %}
+{% assign upcoming = site.data.activities | where: "scheduled", true | sort: "date" %}
+{% if upcoming.size > 0 %}
+<section><h2 class="year">Scheduled</h2>
+{% for a in upcoming %}{% include activity.html activity=a show_year=true %}{% endfor %}
+</section>
 {% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+{% assign dated = site.data.activities | where_exp: "item", "item.date" | sort: "date" | reverse %}
+{% for a in dated %}
+{% unless a.scheduled %}
+  {% assign year = a.date | date: '%Y' %}
+  {% if year != last_year %}<h2 class="year">{{ year }}</h2>{% endif %}{% assign last_year = year %}
+  {% include activity.html activity=a %}
+{% endunless %}
 {% endfor %}
+{% assign undated = site.data.activities | where_exp: "item", "item.date == nil" %}
+{% if undated.size > 0 %}<section><h2 class="year">Additional seminars</h2>{% for a in undated %}{% include activity.html activity=a %}{% endfor %}</section>{% endif %}

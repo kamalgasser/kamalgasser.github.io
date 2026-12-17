@@ -1,36 +1,17 @@
 ---
-layout: archive
-title: "Publications"
+title: Publications
 permalink: /publications/
-author_profile: true
+intro: Preprints and discussion papers, with links to the manuscripts and their accompanying research code.
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+{% include page-heading.html %}
+{% assign papers = site.data.publications | sort: 'date' | reverse %}
+{% for paper in papers %}
+{% assign year = paper.date | date: '%Y' %}
+{% if year != previous_year %}<h2 class="year">{{ year }}</h2>{% endif %}{% assign previous_year = year %}
+<article class="entry" id="{{ paper.id }}">
+  <div class="entry-meta"><time datetime="{{ paper.date }}">{{ paper.date | date: '%-d %B' }}</time><span class="kind">{{ paper.kind }}</span></div>
+  <div><h3><a href="https://arxiv.org/abs/{{ paper.arxiv }}">{{ paper.title }}</a></h3><p class="authors">{{ paper.authors | join: ', ' }}</p><p>{{ paper.summary }}</p>
+    <div class="links">{% include publication-links.html paper=paper %}<a href="{{ '/software/' | relative_url }}#{{ paper.software }}">Code <span aria-hidden="true">→</span></a></div>
+  </div>
+</article>
+{% endfor %}

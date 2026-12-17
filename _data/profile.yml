@@ -1,0 +1,31 @@
+name: Kamal Gasser
+portrait: /images/Kamal_photo.png
+role: PhD candidate in statistics
+affiliation: LIDAM / ISBA
+university: UCLouvain
+city: Louvain-la-Neuve, Belgium
+address: Voie du Roman Pays 20, 1348 Louvain-la-Neuve, Belgium
+email: kamal.gasser@uclouvain.be
+github: https://github.com/kamalgasser
+linkedin: https://www.linkedin.com/in/kamal-gasser/
+directory: https://uclouvain.be/en/research-institutes/lidam/post-docs-phd-students
+supervisor: Johan Segers
+co_supervisor: Francesco Ragone
+interests:
+  - Extreme value theory
+  - Multivariate and spatial extremes
+  - Climate extremes and heatwaves
+  - Extremal dependence
+  - Optimal transport and clustering
+  - Bayesian statistics and simulation-based inference
+  - Causal discovery for extremes
+education:
+  - degree: PhD in Statistics
+    institution: UCLouvain
+    period: 2024–present
+  - degree: MSc in Statistics, Biostatistics
+    institution: UCLouvain
+    period: 2022–2024
+  - degree: BSc in Agronomy
+    institution: Haute école du paysage, d’ingénierie et d’architecture de Genève (HEPIA)
+    period: 2018–2021

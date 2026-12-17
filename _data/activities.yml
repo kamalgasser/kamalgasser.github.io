@@ -1,0 +1,106 @@
+# The date is the presentation day when known, otherwise the first meeting day.
+# An undated seminar remains separate from the chronological record.
+- id: isba-2027
+  date: "2027-02-05"
+  scheduled: true
+  kind: Seminar
+  event: ISBA Young Researchers Day
+  place: UCLouvain, Louvain-la-Neuve, Belgium
+  title: Clustering extremal dependence structures via Wasserstein distances between angular measures
+  url: https://uclouvain.be/fr/uclouvain_content/22535
+  link: Programme
+- id: berlin-2026
+  material: /files/presentations/cmstatistics-2026-slides.pdf
+  date: "2026-12-12"
+  kind: Invited talk
+  short_event: CFE-CMStatistics 2026
+  event: 20th International Joint Conference on Computational and Financial Econometrics and Computational and Methodological Statistics
+  place: HTW Berlin, Germany
+  title: Clustering extremal dependence structures via Wasserstein distances between angular measures
+  authors: [Kamal Gasser, Johan Segers, Francesco Ragone]
+  note: >-
+    Presented in the organised session “Statistics of extremes: Theory, methods, and applications” during the 12–14 December conference. Abstract A1565.
+  url: https://www.cmstatistics.org/CFECMStatistics2026/interactive_programme.php?my=A1565
+  link: Programme
+  featured: true
+- id: exalt-2026
+  material: /files/presentations/exalt-2026-slides.pdf
+  date: "2026-05-27"
+  kind: Invited talk
+  short_event: EXALT Workshop
+  event: EXALT Workshop on Learning Spatio-Temporal Climate Extremes
+  place: Aula Magna, Louvain-la-Neuve, Belgium
+  title: A spatio-temporal statistical framework for heatwave attribution under climate change
+  url: https://exalt-project.github.io/workshop-2026/
+  link: Workshop programme
+  featured: true
+- id: concentration-2026
+  date: "2026-05-12"
+  display_date: 12–13 May
+  kind: Short course attended
+  event: Measure concentration and non-asymptotic statistics
+  place: UCLouvain, Louvain-la-Neuve, Belgium
+  note: Eight-hour course taught by François Portier (ENSAI).
+- id: rssb-2025
+  material: /files/presentations/heatwave-attribution-over-europe-poster.pdf
+  date: "2025-11-18"
+  kind: Poster
+  event: 32nd Annual Meeting of the Royal Statistical Society of Belgium
+  place: Brussels, Belgium
+  title: Heatwave attribution over Europe
+  authors: [Kamal Gasser, Francesco Ragone, Johan Segers]
+  note: Poster P2 at the 17–18 November meeting.
+  # Poster P2 appears on pages 8 and 30 of the organiser’s programme.
+  # https://tverdebo.ulb.be/resources/Programme.pdf
+  url: https://www.fenstats.eu/news/2025-06-19_annmeet_rssb
+  link: Conference details
+  featured: true
+- id: isba-2025
+  date: "2025-09-26"
+  kind: Seminar
+  event: ISBA Young Researchers Day
+  place: UCLouvain, Louvain-la-Neuve, Belgium
+  title: Heatwave attribution over Europe
+  url: https://uclouvain.be/en/research-institutes/lidam/isba/events/isba-young-researchers-day/yrd.
+  link: Programme & abstract
+  featured: true
+- id: eva-2025
+  material: /files/presentations/heatwave-attribution-over-europe-poster.pdf
+  date: "2025-06-23"
+  display_date: 23–27 June
+  kind: Poster
+  event: 14th International Conference on Extreme Value Analysis (EVA 2025)
+  place: University of North Carolina at Chapel Hill, USA
+  title: Heat wave attribution over Europe
+  authors: [Kamal Gasser, Francesco Ragone, Johan Segers]
+  note: Also attended the pre-conference short course on 22 June.
+  url: https://imstat.org/meetings-calendar/14th-international-conference-on-extreme-value-analysis-eva-2025/
+  link: Conference details
+  featured: true
+- id: valpred-2024
+  date: "2024-12-16"
+  display_date: 16–19 December
+  kind: Conference attendance
+  event: VALPRED 5 — Prediction, validation and extremes
+  place: Centre Paul Langevin, Aussois, France
+  url: https://wintenberger.fr/valpred/ValPredProgram2024.pdf
+  link: Programme
+- id: rssb-2024
+  date: "2024-11-07"
+  display_date: 7–8 November
+  kind: Conference attendance
+  event: 31st Annual Meeting of the Royal Statistical Society of Belgium
+  place: Drongen, Belgium
+- id: evt-course-2024
+  date: "2024-10-24"
+  display_date: 24–25 October
+  kind: Short course attended
+  event: An introduction to extreme-value analysis, with applications to climate data
+  place: ISBA, UCLouvain, Louvain-la-Neuve, Belgium
+  note: Eight-hour course taught by Johan Segers and Anna Kiriliouk.
+- id: one2treat
+  material: /files/presentations/one2treat-gpc-slides.pdf
+  kind: Invited talk
+  event: One2Treat research seminar
+  place: Louvain-la-Neuve, Belgium
+  title: Matched or Unmatched GPC? Lessons from simulations and a rare-disease application

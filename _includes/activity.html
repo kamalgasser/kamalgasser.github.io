@@ -1,0 +1,17 @@
+{% assign a = include.activity %}
+<article class="entry activity" id="{{ a.id }}">
+  <div class="entry-meta">{% if a.date %}<time datetime="{{ a.date }}">{% if a.display_date %}{{ a.display_date }}{% else %}{{ a.date | date: '%-d %B' }}{% endif %}{% if include.show_year %} {{ a.date | date: '%Y' }}{% endif %}</time>{% endif %}<span class="kind">{{ a.kind }}</span></div>
+  <div>
+    <h3>{{ a.title | default: a.event | escape }}</h3>
+    {% if a.title %}<p class="venue">{{ a.event | escape }}</p>{% endif %}
+    <p class="location">{{ a.place | escape }}</p>
+    {% if a.authors %}<p class="authors">{{ a.authors | join: ', ' }}</p>{% endif %}
+    {% if a.note %}<p>{{ a.note | escape }}</p>{% endif %}
+    {% if a.url or a.material %}
+      <div class="links">
+        {% if a.material %}<a href="{{ a.material | relative_url }}" download>Download {% if a.kind == 'Poster' %}poster{% else %}slides{% endif %} (PDF) <span aria-hidden="true">↓</span></a>{% endif %}
+        {% if a.url %}<a href="{{ a.url }}">{{ a.link | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

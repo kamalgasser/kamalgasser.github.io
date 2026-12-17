@@ -1,0 +1,36 @@
+# A distinct edition records the 2026 change to the LSTAT2190 catalogue title.
+courses:
+  LSTAT2190:
+    title: Concepts et traitement de vecteurs aléatoires
+    english_title: Concepts and treatment of random vectors
+  LSTAT2190-2026:
+    code: LSTAT2190
+    title: "Vecteurs aléatoires : modélisation et traitement"
+    english_title: "Random vectors: modelling and processing"
+  LMAFY1101:
+    title: Exploration de données et introduction à l’inférence statistique
+    english_title: Data exploration and introduction to statistical inference
+  LSTAT2040:
+    title: Inférence statistique et vraisemblance
+    english_title: Statistical analysis
+  LSTAT2470:
+    title: Statistical modeling of climate extremes
+    language: en
+  LECGE1114:
+    title: Statistique en économie et gestion I
+    english_title: Statistics in Economics and Management I
+    description: An introductory course for economics and management students covering descriptive statistics, probability and statistical inference.
+
+assignments:
+  - start: 2026
+    role: Teaching assistant
+    courses: [LSTAT2190-2026, LSTAT2470, LMAFY1101]
+  - start: 2025
+    role: Teaching assistant
+    courses: [LSTAT2190, LSTAT2040, LMAFY1101]
+  - start: 2024
+    role: Teaching assistant
+    courses: [LSTAT2190, LMAFY1101]
+  - start: 2023
+    role: Tutor
+    courses: [LECGE1114]

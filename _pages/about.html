@@ -1,0 +1,39 @@
+---
+title: Kamal Gasser
+permalink: /
+---
+{% assign p = site.data.profile %}
+<section class="hero">
+  <img class="hero-portrait" src="{{ p.portrait | relative_url }}" width="152" height="152" alt="{{ p.name }}">
+  <div class="hero-heading">
+    <p class="eyebrow"><span class="rule"></span>{{ p.university }} <span class="dot">/</span> {{ p.affiliation }}</p>
+    <h1>{{ p.name }}</h1>
+    <p class="role">{{ p.role }}</p>
+  </div>
+  <div class="hero-body">
+    <p class="hero-intro">I study how extreme events occur together across space and time, and what this tells us about heatwaves in a changing climate.</p>
+    <p class="supervision">At {{ p.university }}, I work under the supervision of {{ p.supervisor }} and the co-supervision of {{ p.co_supervisor }}.</p>
+    <div class="actions"><a class="button" href="{{ '/research/' | relative_url }}">Explore my research <span aria-hidden="true">→</span></a><a class="plain-link" href="{{ '/cv/' | relative_url }}">CV &amp; contact <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+<div class="home-grid">
+  <section class="focus-section">
+    <div class="section-title"><h2>Research focus</h2><a href="{{ '/research/' | relative_url }}" aria-label="All research">All research <span aria-hidden="true">→</span></a></div>
+    {% for project in site.data.projects limit:2 %}
+    <a class="project-preview" href="{{ '/research/' | relative_url }}#{{ project.id }}">
+      <img src="{{ '/assets/images/' | append: project.illustration | append: '.webp' | relative_url }}" width="120" height="96" alt="">
+      <div><h3>{{ project.title }}</h3><p>{{ project.summary }}</p></div>
+    </a>
+    {% endfor %}
+  </section>
+  <section class="recent-section">
+    <div class="section-title"><h2>Recent activity</h2></div>
+    <ol class="timeline">
+    {% assign entries = site.data.activities | concat: site.data.publications | where: "featured", true | sort: 'date' | reverse %}
+    {% for e in entries limit:3 %}
+      <li><div class="stamp"><time datetime="{{ e.date }}">{{ e.date | date: '%b %Y' }}</time><span> / </span>{{ e.kind }}</div>
+      {% if e.arxiv %}<a href="{{ '/publications/' | relative_url }}#{{ e.id }}">{{ e.title }}</a>{% else %}<a href="{{ '/talks/' | relative_url }}#{{ e.id }}">{{ e.short_event | default: e.event }} <span class="muted">· {{ e.place }}</span></a>{% endif %}</li>
+    {% endfor %}
+    </ol>
+  </section>
+</div>

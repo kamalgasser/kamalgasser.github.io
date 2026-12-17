@@ -1,0 +1,13 @@
+- id: wac
+  name: WAC
+  category: R package
+  title: Wasserstein-Aitchison Clustering of Extremal Dependence
+  description: Compare samples through their empirical angular distributions, then cluster them using medoids or hierarchical clustering. The package supports Aitchison and Euclidean geometries and includes examples from Swiss hydrology and international equity markets.
+  repository: https://github.com/kamalgasser/wasserstein-angular-clustering
+  authors: [Kamal Gasser, Johan Segers, Francesco Ragone]
+- id: heatwave-code
+  name: Heatwave attribution
+  category: Research code · Python & R
+  title: Reproducing the European heatwave analysis
+  description: The workflow takes daily MRI-ESM2 climate simulations through temperature anomaly calculation, spatial clustering and Bayesian estimation. It includes scripts for training a neural Bayes estimator and comparing return levels under different forcing scenarios.
+  repository: https://github.com/kamalgasser/heatwave-attribution-paper

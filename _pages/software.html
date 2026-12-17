@@ -1,0 +1,15 @@
+---
+title: Software
+permalink: /software/
+intro: Open research software for analysing extremal dependence and reproducing heatwave attribution studies.
+---
+{% include page-heading.html %}
+{% for tool in site.data.software %}
+<article class="entry" id="{{ tool.id }}">
+  <div class="entry-meta"><span class="kind">{{ tool.category }}</span></div>
+  <div><h2>{{ tool.name }}</h2><p class="venue">{{ tool.title }}</p><p>{{ tool.description }}</p>{% if tool.authors %}<p class="authors">{{ tool.authors | join: ', ' }}</p>{% endif %}
+    {% assign paper = site.data.publications | where: "software", tool.id | first %}
+    <div class="links"><a href="{{ tool.repository }}">GitHub repository <span aria-hidden="true">↗</span></a>{% if paper %}<a href="{{ '/publications/' | relative_url }}#{{ paper.id }}">Associated preprint <span aria-hidden="true">→</span></a>{% endif %}</div>
+  </div>
+</article>
+{% endfor %}

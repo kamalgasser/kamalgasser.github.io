@@ -1,0 +1,24 @@
+- id: european-heatwaves
+  title: Heatwave attribution
+  field: Climate extremes
+  illustration: heatwaves
+  summary: How does human influence change the duration, intensity and spatial extent of European heatwaves?
+  detail: A hot day at one weather station tells us little about how long a heatwave persists across a region. Within the EXALT project, I model daily summer temperatures jointly across space and time. Comparing simulations with and without human forcing lets us estimate how warming changes the probability of a whole event.
+  methods: The model combines Bayesian spatial quantile regression, a spatial extreme value model for the upper tail and a copula for dependence. We apply it to European summer temperatures from the MRI-ESM2 climate model.
+  publication: heatwave-attribution
+  project_url: https://exalt-project.github.io/
+  project_label: EXALT project
+- id: clustering
+  title: Clustering extremal dependence
+  field: Multivariate extremes
+  illustration: angular
+  summary: Which rivers or markets behave alike when several variables reach extremes together?
+  detail: Two river catchments can show the same overall strength of tail dependence yet differ in how rain, snowmelt and runoff combine during extreme events. I compare their angular measures, which describe the relative contributions of the variables during a joint extreme.
+  methods: Using Wasserstein distance to compare those measures gives a way to cluster systems without fitting a parametric dependence model. We study when the method recovers the underlying groups and apply it to Swiss catchments and international equity markets.
+  publication: angular-clustering
+- id: pairwise-comparisons
+  title: Generalized pairwise comparisons
+  field: Biostatistics · Master’s research
+  summary: Comparing matched and unmatched analyses for trials with multiple outcomes.
+  detail: In my master’s work, I used simulations and a rare-disease application involving sirolimus to study how matching changes generalized pairwise comparisons. The comparison considers both the ordering of clinical outcomes and the ability of a trial to detect a treatment effect.
+  methods: Supervised by Catherine Legrand and Mickaël De Backer at UCLouvain.

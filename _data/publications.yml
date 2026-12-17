@@ -1,0 +1,23 @@
+# Use author order on the paper's title page. Dates refer to first public posting.
+- id: angular-clustering
+  date: "2026-10-15"
+  kind: Preprint
+  title: Clustering extremal dependence structures via Wasserstein distances between angular measures
+  authors: [Kamal Gasser, Johan Segers, Francesco Ragone]
+  arxiv: "2610.21931"
+  series: LIDAM Discussion Paper ISBA 2026/38
+  record: https://research.dial.uclouvain.be/handle/2078.5/281943
+  summary: A way to group multivariate series by the shape of their joint extremes, with applications to Swiss catchments and international equity markets.
+  software: wac
+  featured: true
+- id: heatwave-attribution
+  date: "2026-04-29"
+  kind: Preprint
+  title: A spatio-temporal statistical framework for heatwave attribution under climate change
+  authors: [Kamal Gasser, Johan Segers, Francesco Ragone]
+  arxiv: "2604.26359"
+  series: LIDAM Discussion Paper ISBA 2026/13
+  record: https://research.dial.uclouvain.be/entities/publication/77686bc3-7094-4910-bbd0-4303b4620cb4
+  summary: A model for comparing the duration, intensity and extent of European heatwaves in climates with and without human influence.
+  software: heatwave-code
+  featured: true

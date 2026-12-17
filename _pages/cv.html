@@ -1,0 +1,38 @@
+---
+title: CV & Contact
+permalink: /cv/
+---
+{% assign p = site.data.profile %}
+<header class="page-heading cv-head"><h1>{{ page.title }}</h1><a class="button" download href="{{ '/files/kamal-gasser-cv.pdf' | relative_url }}">Download CV (PDF) <span aria-hidden="true">↓</span></a></header>
+<div class="cv-grid">
+  <aside class="contact">
+    <img class="portrait" src="{{ p.portrait | relative_url }}" width="90" height="90" alt="{{ p.name }}">
+    <h2>{{ p.name }}</h2><p>{{ p.role }}<br>{{ p.affiliation }}, {{ p.university }}</p>
+    <address>{{ p.address }}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a></address>
+    <div class="links"><a href="{{ p.directory }}">LIDAM directory ↗</a><a href="{{ p.github }}">GitHub ↗</a><a href="{{ p.linkedin }}">LinkedIn ↗</a></div>
+  </aside>
+  <div class="cv-record">
+    <section><h2>Education</h2>{% for degree in p.education %}<div class="cv-item"><span class="stamp">{{ degree.period }}</span><h3>{{ degree.degree }}</h3><p>{{ degree.institution }}</p>{% if forloop.first %}<p>Supervisor: {{ p.supervisor }}<br>Co-supervisor: {{ p.co_supervisor }}</p>{% endif %}</div>{% endfor %}</section>
+    <section><h2>Research</h2><p>{{ p.interests | join: ' · ' }}</p></section>
+    <section class="cv-teaching"><h2>Teaching</h2>
+      {% for term in site.data.teaching.assignments %}
+        <div class="cv-term">
+          <span class="stamp">{{ term.start }}–{{ term.start | plus: 1 }} · {{ term.role }}</span>
+          <ul>{% for edition in term.courses %}{% assign course = site.data.teaching.courses[edition] %}<li>{{ course.code | default: edition }} · {{ course.english_title | default: course.title }}</li>{% endfor %}</ul>
+        </div>
+      {% endfor %}
+      <p class="cv-teaching-link"><a href="{{ '/teaching/' | relative_url }}">Course titles and catalogue links <span aria-hidden="true">→</span></a></p>
+    </section>
+    <section><h2>Preprints</h2>{% for paper in site.data.publications %}<div class="cv-item"><h3>{{ paper.title }}</h3><p>{{ paper.authors | join: ', ' }} ({{ paper.date | date: '%Y' }}). <a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv:{{ paper.arxiv }}</a></p></div>{% endfor %}</section>
+    <section class="cv-software"><h2>Software</h2>{% for tool in site.data.software %}<div class="cv-item"><h3><a href="{{ tool.repository }}">{{ tool.name }}</a></h3><p>{{ tool.title }}</p></div>{% endfor %}</section>
+    <section class="cv-presentations"><h2>Presentations &amp; posters</h2>
+      {% assign dated = site.data.activities | where_exp: "item", "item.date" | sort: "date" | reverse %}
+      {% assign undated = site.data.activities | where_exp: "item", "item.date == nil" %}
+      {% assign entries = dated | concat: undated %}
+      {% for a in entries %}{% if a.title and a.scheduled != true %}<div class="cv-item"><span class="stamp">{% if a.date %}{{ a.date | date: '%b %Y' }} · {% endif %}{{ a.kind }}</span><h3>{{ a.title }}</h3><p>{{ a.short_event | default: a.event }} · {{ a.place }}</p></div>{% endif %}{% endfor %}
+    </section>
+    <section><h2>Meetings &amp; training</h2>
+      {% for a in dated %}{% unless a.title or a.scheduled %}<div class="cv-item"><span class="stamp">{{ a.date | date: '%b %Y' }} · {{ a.kind }}</span><h3>{{ a.event }}</h3><p>{{ a.place }}</p></div>{% endunless %}{% endfor %}
+    </section>
+  </div>
+</div>

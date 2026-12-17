@@ -1,0 +1,25 @@
+---
+title: Research
+permalink: /research/
+intro: My work connects extreme value theory with questions about climate, hydrology and the dependence between rare events.
+---
+{% include page-heading.html %}
+<div class="research-grid">
+<div>
+{% for project in site.data.projects %}
+<section class="project-detail" id="{{ project.id }}">
+  <p class="eyebrow">{{ project.field }}</p>
+  <h2>{{ project.title }}</h2>
+  <p>{{ project.detail }}</p><p>{{ project.methods }}</p>
+  {% if project.publication %}
+  {% assign paper = site.data.publications | where: "id", project.publication | first %}
+  <div class="links"><a href="{{ '/publications/' | relative_url }}#{{ paper.id }}">Preprint <span aria-hidden="true">→</span></a><a href="{{ '/software/' | relative_url }}#{{ paper.software }}">Research software <span aria-hidden="true">→</span></a>{% if project.project_url %}<a href="{{ project.project_url }}">{{ project.project_label }} <span aria-hidden="true">↗</span></a>{% endif %}</div>
+  {% endif %}
+</section>
+{% endfor %}
+</div>
+<aside class="interests">
+  <h2>Research interests</h2>
+  <ul>{% for interest in site.data.profile.interests %}<li>{{ interest }}</li>{% endfor %}</ul>
+</aside>
+</div>

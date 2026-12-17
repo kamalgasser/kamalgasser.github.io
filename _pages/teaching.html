@@ -1,12 +1,26 @@
 ---
-layout: archive
-title: "Teaching"
+title: Teaching
 permalink: /teaching/
-author_profile: true
+intro: Teaching assistantships and tutoring at UCLouvain.
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% include page-heading.html %}
+{% for term in site.data.teaching.assignments %}
+<section class="teaching-term" aria-labelledby="year-{{ term.start }}">
+  <header>
+    <h2 class="year" id="year-{{ term.start }}">{{ term.start }}–{{ term.start | plus: 1 }}</h2>
+    <span class="kind">{{ term.role }}</span>
+  </header>
+  <ul class="course-list">
+    {% for edition in term.courses %}
+      {% assign course = site.data.teaching.courses[edition] %}
+      {% assign code = course.code | default: edition %}
+      <li>
+        <span class="stamp">{{ code }}</span>
+        <h3 lang="{{ course.language | default: 'fr' }}"><a href="https://uclouvain.be/{% if course.language == 'en' %}en-{% endif %}cours-{{ term.start }}-{{ code | downcase }}">{{ course.title }} <span aria-hidden="true">↗</span></a></h3>
+        {% if course.english_title %}<p>{{ course.english_title }}</p>{% endif %}
+        {% if course.description %}<p>{{ course.description }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endfor %}
